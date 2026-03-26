@@ -1,27 +1,16 @@
-# Yihan Zhou - Career Portfolio
+# yiihann.github.io
 
-This repository contains the source code for my personal career portfolio website, hosted at [yiihann.github.io](https://yiihann.github.io).
+Personal website for Yihan Zhou, hosted at [yiihann.github.io](https://yiihann.github.io).
 
 ## About
 
-I'm a Data Science and Research Fellow at [McKinsey & Company](https://www.mckinsey.com/), working on building production ML systems that deliver measurable business impact. I specialize in end-to-end analytics and AI-driven decision support, turning ambiguous problems into scalable data products through machine learning, optimization, and LLM-based agentic systems.
-
-This website showcases my projects, work experience, and professional accomplishments.
-
-## Website
-
-🌐 **Live Site**: [https://yiihann.github.io](https://yiihann.github.io)
+This site includes my bio, work experience, data science & ML projects, and a personal photo gallery.
 
 ## Local Development
 
-To run this site locally:
-
 1. **Install Hugo** (Extended version):
    ```bash
-   # macOS
    brew install hugo
-   
-   # Or download from https://gohugo.io/installation/
    ```
 
 2. **Clone the repository**:
@@ -32,10 +21,7 @@ To run this site locally:
 
 3. **Install dependencies**:
    ```bash
-   # Install Node.js dependencies (for Tailwind CSS and Pagefind)
    pnpm install
-   
-   # Download Hugo modules
    hugo mod download
    ```
 
@@ -44,11 +30,11 @@ To run this site locally:
    hugo server
    ```
 
-5. **View the site**: Open [http://localhost:1313](http://localhost:1313) in your browser
+5. **View the site**: Open [http://localhost:1313](http://localhost:1313)
 
 ## Project Structure
 
-- `content/` - Website content (projects, blog posts, experience, etc.)
+- `content/` - Site content (bio, projects, experience, photos)
 - `data/authors/` - Author profile information
 - `config/` - Hugo configuration files
 - `static/` - Static assets (images, PDFs, etc.)
@@ -56,8 +42,6 @@ To run this site locally:
 - `layouts/` - Custom layout templates
 
 ## Building
-
-To build the site for production:
 
 ```bash
 hugo --minify && pnpm run pagefind
@@ -67,16 +51,16 @@ The generated site will be in the `public/` directory.
 
 ## Deployment
 
-This site is automatically deployed to GitHub Pages via GitHub Actions. Simply push changes to the `main` branch and the site will rebuild automatically.
+Automatically deployed to GitHub Pages via GitHub Actions on push to `main`.
 
-## Credits
+## Stack
 
-This website is built using [HugoBlox](https://hugoblox.com/) and the Academic CV template, customized for a professional career portfolio.
+Built with [Hugo](https://gohugo.io/) + [HugoBlox](https://hugoblox.com/), styled with Tailwind CSS v4, and indexed with Pagefind for search.
 
 ## License
 
-Content on this website is © Yihan Zhou. All rights reserved.
+Content © Yihan Zhou. All rights reserved.
 
 ---
 
-**Contact**: [yihan.zhou427@gmail.com](mailto:yihan.zhou427@gmail.com) | [Website](https://yiihann.github.io) | [GitHub](https://github.com/yiihann) | [LinkedIn](https://www.linkedin.com/in/yihan-zhou-zoe020427/)
+**Contact**: [yihan.zhou427@gmail.com](mailto:yihan.zhou427@gmail.com) | [GitHub](https://github.com/yiihann) | [LinkedIn](https://www.linkedin.com/in/yihan-zhou-zoe020427/)
