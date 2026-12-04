@@ -53,7 +53,7 @@
         {{ $photo := .Resize "480x webp q88" }}
         <div class="portrait">
           <img src="{{ $photo.RelPermalink }}" width="480" height="480" alt="{{ $a.name.display }}">
-          <span class="bio-badge aria-hidden="true">{{ $a.status.icon }}</span>
+          <span class="bio-badge" aria-hidden="true">{{ $a.status.icon }}</span>
         </div>
       {{ end }}
       <h1>{{ .Title }}</h1>
