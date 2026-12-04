@@ -3,10 +3,8 @@ hugoblox:
   identity:
     name: Yihan Zhou
     type: person
-    tagline: Data Scientist & AI Engineer
-    description: |-
-      Building production ML systems that deliver measurable business impact.
-      Specializing in end-to-end analytics and AI-driven decision support.
+    tagline: Machine Learning Engineer at TikTok
+    description: Yihan Zhou works on recommender systems, language models, and creator discovery.
   theme:
     mode: system
     pack: minimal
