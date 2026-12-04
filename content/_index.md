@@ -1,8 +1,15 @@
 ---
 title: Yihan Zhou
 summary: I work on live shopping recommendations at TikTok, with a focus on how language models can help people discover creators.
+schools:
+  - name: UC Berkeley
+    degrees: [0]
+  - name: Tsinghua University
+    degrees: [1, 2]
 ---
 
-I’m a machine learning engineer at **TikTok**, where I work on recommendations for live shopping. I’m interested in how language models can help viewers discover creators they might otherwise miss.
+Hi, I’m Yihan! I work on live shopping recommendations at [TikTok](https://www.tiktok.com/). I’m interested in how language models can help people discover creators they might otherwise miss.
 
-Previously, I worked on workforce analytics at **McKinsey**. I studied analytics at **UC Berkeley** and math, physics, and civil engineering at **Tsinghua University**.
+Previously, I worked on workforce analytics at [McKinsey](https://www.mckinsey.com/). I studied at UC Berkeley and Tsinghua University.
+
+Feel free to [say hi](mailto:yihan.zhou427@gmail.com), especially if you’d like to talk about recommender systems or grab a matcha in Seattle 🍵
