@@ -10,7 +10,7 @@ schools:
 
 Hi there, I’m Yihan. Thanks for stopping by!
 
-I’m a Machine Learning Engineer at [TikTok](https://www.tiktok.com/), where I work on how we recommend live shopping streams in the For You feed. I’m especially interested in how large language models can help us understand what makes each creator’s content distinctive and introduce viewers to creators they might otherwise miss.
+I’m a Machine Learning Engineer at [TikTok](https://www.tiktok.com/), where I work on recommender systems for live shopping. I’m especially interested in how large language models can help us understand what makes each creator’s content distinctive and introduce viewers to creators they might otherwise miss.
 
 I was a data scientist at [McKinsey & Company](https://www.mckinsey.com/). I’ve also worked in financial services and manufacturing R&D. Across these different settings, I’ve enjoyed figuring out how to turn what a model learns into something people can use.
 
