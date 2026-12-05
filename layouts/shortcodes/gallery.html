@@ -34,7 +34,7 @@
                     transition-opacity duration-150">
           {{ $previewWidth := "150%" }}
           {{ if gt $preview.Width $preview.Height }}{{ $previewWidth = "200%" }}{{ end }}
-          <img src="{{ $preview.RelPermalink }}" alt="{{ $caption }}" width="{{ $preview.Width }}" height="{{ $preview.Height }}"
+          <img loading="lazy" decoding="async" src="{{ $preview.RelPermalink }}" alt="" width="{{ $preview.Width }}" height="{{ $preview.Height }}"
                style="width: {{ $previewWidth }}; height: auto; max-width: none; border: 1.5px solid rgba(128,128,128,0.5);" />
         </div>
       </a>
