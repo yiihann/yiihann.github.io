@@ -1,6 +1,21 @@
 ---
 title: Yihan Zhou
 summary: I work on live shopping recommendations at TikTok, with a focus on how language models can help people discover creators.
+design:
+  spacing: '3rem'
+sections:
+  - block: resume-experience
+    id: experience
+    content:
+      username: me
+    design:
+      date_format: 'January 2006'
+      is_education_first: false
+  - block: resume-awards
+    id: awards
+    content:
+      title: Awards
+      username: me
 schools:
   - name: UC Berkeley
     degrees: [0]

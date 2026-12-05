@@ -54,12 +54,12 @@ experience:
     org: "TikTok USDS Joint Venture"
     start: "2026-05-04"
     end: ""
-    summary: "I work on live shopping recommendations, using language models to understand creators and help viewers discover their streams."
+    summary: "At [TikTok](https://www.tiktok.com/), I work on live shopping recommendations, using language models to understand creators and help viewers discover their streams."
   - role: "Data Scientist"
     org: "People & Organizational Performance, McKinsey & Company"
     start: "2025-09-05"
     end: "2026-04-01" # Month precision only. Hugo requires a day and displays April 2026.
-    summary: "I built tools to help teams explore workforce data and plan for future hiring needs."
+    summary: "At [McKinsey & Company](https://www.mckinsey.com/), I built tools to help teams explore workforce data and plan for future hiring needs."
   - role: "Data Science Intern"
     org: "Research & Development Group, Gotion Inc."
     start: "2025-06-03"
@@ -105,13 +105,6 @@ skills:
         level: 5
       - label: "Data-driven Decision Making"
         level: 5
-languages:
-  - name: "English"
-    level: null
-    label: "Fluent"
-  - name: "Chinese"
-    level: null
-    label: "Native"
 awards:
   - title: "Excellence in Student Leadership Award"
     awarder: "UC Berkeley IEOR"

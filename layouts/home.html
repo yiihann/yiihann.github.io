@@ -46,21 +46,10 @@
     #bio .schools { grid-template-columns:1fr; gap:14px; }
   }
   #bio, #experience { scroll-margin-top:88px; }
-  #bio .chapter { width:min(1080px,90%); margin:0 auto; padding:48px 0 64px; border-top:1px solid var(--line); }
-  #bio .entry { display:grid; grid-template-columns: minmax(150px,23%) 1fr; gap:24px; margin:0 0 26px; }
-  #bio .entry time, #bio .detail { font-size:15px; color:var(--sub); }
-  #bio h3 { font-size:20px; font-weight:650; line-height:1.4; }
-  #bio .entry p { margin:5px 0 0; max-width:66ch; font-size:16px; }
-  #bio .extras { display:grid; grid-template-columns:2fr 1fr; gap:28px; padding-top:24px; border-top:1px solid var(--line); font-size:16px; }
-  #bio .extras li { margin-top:10px; }
-  @media(max-width:700px) {
-    #bio .entry, #bio .extras { grid-template-columns:1fr; }
-    #bio .entry { gap:3px; }
-    #bio .chapter { padding:32px 0; }
-  }
   @media(prefers-reduced-motion:no-preference) { html { scroll-behavior:smooth; } }
 </style>
-<main id="bio" data-pagefind-body>
+<main data-pagefind-body>
+<div id="bio">
   <div class="bio-grid">
     <aside>
       {{ with resources.Get "media/authors/me.png" }}
@@ -99,30 +88,8 @@
       </section>
     </article>
   </div>
-  <section id="experience" class="chapter" aria-labelledby="experience-title">
-    <h2 id="experience-title">Experience</h2>
-    {{ range $a.experience }}
-      <div class="entry">
-        <div><time datetime="{{ .start }}">{{ time.Format "Jan 2006" .start }}</time> – {{ with .end }}<time datetime="{{ . }}">{{ time.Format "Jan 2006" . }}</time>{{ else }}Present{{ end }}</div>
-        <div>
-          <h3>{{ .role }}</h3>
-          <div>{{ replace .org "Division,SenseTime" "Division, SenseTime" }}</div>
-          {{ with .summary }}<p>{{ . | markdownify }}</p>{{ end }}
-        </div>
-      </div>
-    {{ end }}
-    <div class="extras">
-      <div><h3>Awards</h3><ul>
-        {{ range $a.awards }}
-          <li>{{ .title }}<div class="detail">{{ .awarder }} · {{ time.Format "2006" .date }}</div>
-          {{ with .summary }}<div class="detail">{{ . }}</div>{{ end }}</li>
-        {{ end }}
-      </ul></div>
-      <div><h3>Languages</h3><ul>
-        {{ range $a.languages }}<li>{{ .name }} <span class="detail">· {{ .label }}</span></li>{{ end }}
-      </ul></div>
-    </div>
-  </section>
+</div>
+{{ partial "landing_page.html" . }}
 </main>
 <script>
   // Preserve links shared when the gallery was part of the homepage.
