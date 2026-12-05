@@ -45,7 +45,7 @@
   @media(max-width:510px) {
     #bio .schools { grid-template-columns:1fr; gap:14px; }
   }
-  #bio, #experience, #photos { scroll-margin-top:88px; }
+  #bio, #experience { scroll-margin-top:88px; }
   #bio .chapter { width:min(1080px,90%); margin:0 auto; padding:48px 0 64px; border-top:1px solid var(--line); }
   #bio .entry { display:grid; grid-template-columns: minmax(150px,23%) 1fr; gap:24px; margin:0 0 26px; }
   #bio .entry time, #bio .detail { font-size:15px; color:var(--sub); }
@@ -53,12 +53,10 @@
   #bio .entry p { margin:5px 0 0; max-width:66ch; font-size:16px; }
   #bio .extras { display:grid; grid-template-columns:2fr 1fr; gap:28px; padding-top:24px; border-top:1px solid var(--line); font-size:16px; }
   #bio .extras li { margin-top:10px; }
-  #photos .credit { text-align:center; margin:32px 0 0; font-size:14px; color:var(--sub); }
   @media(max-width:700px) {
     #bio .entry, #bio .extras { grid-template-columns:1fr; }
     #bio .entry { gap:3px; }
     #bio .chapter { padding:32px 0; }
-    #photos .pointer-events-none { display:none; }
   }
   @media(prefers-reduced-motion:no-preference) { html { scroll-behavior:smooth; } }
 </style>
@@ -125,10 +123,13 @@
       </ul></div>
     </div>
   </section>
-  <section id="photos" class="chapter" aria-labelledby="photos-title">
-    <h2 id="photos-title">Photos</h2>
-    {{ with site.GetPage "/photos" }}{{ .Content }}{{ end }}
-    <p class="credit">ft. <a href="https://accelerator-thu.github.io/" target="_blank" rel="noopener">Yufan</a></p>
-  </section>
 </main>
+<script>
+  // Preserve links shared when the gallery was part of the homepage.
+  function openLegacyGallery() {
+    if (location.hash === '#photos') location.replace('{{ "photos/" | relURL }}');
+  }
+  openLegacyGallery();
+  window.addEventListener('hashchange', openLegacyGallery);
+</script>
 {{ end }}
