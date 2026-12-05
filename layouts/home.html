@@ -71,7 +71,7 @@
         </div>
       {{ end }}
       <h1>{{ .Title }}</h1>
-      <div class="sub"><span lang="zh">{{ $a.name.alternate }}</span> · {{ $a.name.pronouns }}</div>
+      <div class="sub">{{ $a.name.pronouns }}</div>
       <div class="role">{{ $a.role }}</div>
       {{ (index $a.affiliations 0).name }}
       <div class="social">
