@@ -1,32 +1,45 @@
 ---
-title: Yihan Zhou
-summary: I work on live shopping recommendations at TikTok, with a focus on how language models can help people discover creators.
+# Leave the homepage title empty to use the site title
+title: ''
+summary: ''
+date: 2022-10-24
+type: landing
+
 design:
-  spacing: '3rem'
+  # Default section spacing
+  spacing: '4rem'
+
 sections:
-  - block: resume-experience
-    id: experience
+  - block: resume-biography-3
     content:
+      # Choose a user profile to display (a folder name within `content/authors/`)
       username: me
+      text: |
+        Hi there, I'm Yihan - thanks for stopping by!
+
+        I'm a Machine Learning Engineer at [TikTok](https://www.tiktok.com/), where I work on recommender systems for live shopping. I'm especially interested in how large language models can help us understand what makes each creator's content distinctive and introduce viewers to creators they might otherwise miss.
+
+        I was a data scientist at [McKinsey & Company](https://www.mckinsey.com/). I've also worked in financial services and manufacturing R&D. Across these different settings, I've enjoyed figuring out how to turn what a model learns into something people can use.
+
+        I always enjoy meeting new people and hearing what they're working on - feel free to [reach out and say hi](mailto:yihan.zhou427@gmail.com)!
+      # Call-to-action button under the biography
+      button:
+        text: Download Resume
+        url: uploads/resume.pdf
+      headings:
+        about: 'About Me'
+        education: ''
+        interests: ''
     design:
-      date_format: 'January 2006'
-      is_education_first: false
-  - block: resume-awards
-    id: awards
-    content:
-      title: Awards
-      username: me
-schools:
-  - name: UC Berkeley
-    degrees: [0]
-  - name: Tsinghua University
-    degrees: [1, 2]
+      # Gradient Mesh background adapts to the theme colors
+      background:
+        gradient_mesh:
+          enable: true
+      # Name heading size: xs, sm, md, lg (default), xl
+      name:
+        size: md
+      # Avatar size: small (150px), medium (200px), large (320px), xl, xxl; shape: circle, square, rounded
+      avatar:
+        size: medium
+        shape: circle
 ---
-
-Hi there, I’m Yihan. Thanks for stopping by!
-
-I’m a Machine Learning Engineer at [TikTok](https://www.tiktok.com/), where I work on recommender systems for live shopping. I’m especially interested in how large language models can help us understand what makes each creator’s content distinctive and introduce viewers to creators they might otherwise miss.
-
-I was a data scientist at [McKinsey & Company](https://www.mckinsey.com/). I’ve also worked in financial services and manufacturing R&D. Across these different settings, I’ve enjoyed figuring out how to turn what a model learns into something people can use.
-
-I always enjoy meeting new people and hearing what they’re working on. Feel free to [reach out and say hi](mailto:yihan.zhou427@gmail.com)!

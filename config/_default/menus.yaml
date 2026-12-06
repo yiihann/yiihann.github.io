@@ -1,10 +1,10 @@
 main:
   - name: Bio
-    url: "/#bio"
+    url: /
     weight: 10
   - name: Experience
-    url: "/#experience"
+    url: experience/
     weight: 20
   - name: Photos
-    url: "/photos/"
+    url: photos/
     weight: 30
