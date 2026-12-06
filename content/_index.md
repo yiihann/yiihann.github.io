@@ -42,4 +42,17 @@ sections:
       avatar:
         size: medium
         shape: circle
+  - block: resume-experience
+    id: experience
+    content:
+      username: me
+    design:
+      date_format: 'January 2006'
+      # Education is already shown as cards in the bio section above
+      show_education: false
+  - block: resume-awards
+    id: awards
+    content:
+      title: Awards
+      username: me
 ---
