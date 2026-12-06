@@ -43,11 +43,11 @@ sections:
         shape: circle
       # Education is shown (with descriptions and links) in the resume section below
       show_education: false
-  # Experience, Education and Awards in the same two-column layout as the bio
+  # Experience and Education in the same two-column layout as the bio
   # (local block: layouts/_partials/hbx/blocks/resume-cv)
   - block: resume-cv
     id: resume
     content:
       username: me
-      sections: [experience, education, awards]
+      sections: [experience, education]
 ---
