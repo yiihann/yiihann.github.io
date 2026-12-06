@@ -103,11 +103,11 @@
   .resume-cv .cv-section + .cv-section { border-top: 1px solid rgb(0 0 0 / .08); }
   .dark .resume-cv .cv-section + .cv-section { border-top-color: rgb(255 255 255 / .08); }
   .resume-cv #experience, .resume-cv #education, .resume-cv #awards { scroll-margin-top: 4.5rem; }
-  .resume-cv .cv-label { padding-top: .25rem; }
   @media (min-width: 768px) {
     /* Title sits at the right edge of the left column, next to the entries */
     .resume-cv .cv-label > div { justify-content: flex-end; }
-    .resume-cv .cv-label { position: sticky; top: 5rem; }
+    /* Nudge up so the big section title's top lines up with the first entry's title */
+    .resume-cv .cv-label { position: sticky; top: 5rem; margin-top: -6px; }
   }
   .resume-cv .cv-entry { padding-bottom: 1.75rem; }
   .resume-cv .cv-entry:last-child { padding-bottom: 0; }
