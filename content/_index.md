@@ -29,7 +29,6 @@ sections:
       headings:
         about: 'About Me'
         education: ''
-        interests: ''
     design:
       # Gradient Mesh background adapts to the theme colors
       background:

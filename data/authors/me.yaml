@@ -25,10 +25,6 @@ links:
   - icon: "brands/instagram"
     url: "https://www.instagram.com/zoe_zyiih?igsh=NTc4MTIwNjQ2YQ%3D%3D&utm_source=qr"
     label: "Instagram"
-interests:
-  - "Recommender Systems"
-  - "Language Models"
-  - "Creator Discovery"
 education:
   - degree: "M.S. in Analytics"
     institution: "University of California, Berkeley"
