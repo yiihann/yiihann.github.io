@@ -17,9 +17,9 @@ sections:
       text: |
         Hi there, I'm Yihan - thanks for stopping by!
 
-        I'm a Machine Learning Engineer at [TikTok](https://www.tiktok.com/), where I work on recommender systems for live shopping. I'm especially interested in how large language models can help us understand what makes each creator's content distinctive and introduce viewers to creators they might otherwise miss.
+        I'm a Machine Learning Engineer at [TikTok](https://www.tiktok.com/), working on recommendations for live shopping. Most of my work is about helping new and smaller creators get discovered: using multimodal large language models to understand what makes a creator's livestreams good, bringing people's short-video interests into live-shopping recommendations, and exploring generative recommendation with LLMs.
 
-        I was a data scientist at [McKinsey & Company](https://www.mckinsey.com/), on the [People & Organizational Performance (POP)](https://www.mckinsey.com/capabilities/people-and-organizational-performance/how-we-help-clients) team. I've also worked in financial services and manufacturing R&D. Across these different settings, I've enjoyed figuring out how to turn what a model learns into something people can use.
+        Before TikTok, I was a data scientist at [McKinsey & Company](https://www.mckinsey.com/), on the [People & Organizational Performance (POP)](https://www.mckinsey.com/capabilities/people-and-organizational-performance/how-we-help-clients) team, building LLM-powered tools for workforce analytics. Earlier, I worked on ML and data systems in battery manufacturing R&D, generative AI, and quantitative finance. Across these settings, I've enjoyed turning what a model learns into something people can actually use.
 
         I always enjoy meeting new people and hearing what they're working on - feel free to [reach out and say hi](mailto:yihan.zhou427@gmail.com)!
       # Call-to-action button under the biography
