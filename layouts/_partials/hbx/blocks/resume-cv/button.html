@@ -1,0 +1,7 @@
+{{/* Small pill link used by the resume-cv block. Context: dict with url, text, icon (or nil). */}}
+{{ with . }}{{ with .url }}
+<a class="cv-btn" href="{{ . }}" target="_blank" rel="noopener">
+  {{ with $.icon }}{{ partial "functions/get_icon" (dict "name" . "attributes" "class='w-4 h-4'") }}{{ end }}
+  {{ $.text | default "Link" }}
+</a>
+{{ end }}{{ end }}

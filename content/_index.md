@@ -41,17 +41,13 @@ sections:
       avatar:
         size: medium
         shape: circle
-      # Education is shown (with descriptions and links) in the Experience section below
+      # Education is shown (with descriptions and links) in the resume section below
       show_education: false
-  - block: resume-experience
-    id: experience
+  # Experience, Education and Awards in the same two-column layout as the bio
+  # (local block: layouts/_partials/hbx/blocks/resume-cv)
+  - block: resume-cv
+    id: resume
     content:
       username: me
-    design:
-      date_format: 'January 2006'
-  - block: resume-awards
-    id: awards
-    content:
-      title: Awards
-      username: me
+      sections: [experience, education, awards]
 ---

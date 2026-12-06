@@ -1,0 +1,137 @@
+{{/* Resume CV block (local, not part of Hugo Blox)
+     Experience / Education / Awards in the same two-column grid as resume-biography-3:
+     the section title sits in the left (profile) column, entries line up with the About Me text.
+
+     Params:
+       content.username   author profile in data/authors (default "me")
+       content.sections   which sections, in order (default: experience, education, awards)
+       design.date_format Go date layout (default "Jan 2006")
+*/}}
+{{ $page := .wcPage }}
+{{ $block := .wcBlock }}
+{{ $profile := partial "functions/get_author_profile" ($block.content.username | default "me") }}
+{{ $sections := $block.content.sections | default (slice "experience" "education" "awards") }}
+{{ $fmt := $block.design.date_format | default "Jan 2006" }}
+
+{{ $titles := dict "experience" (i18n "experience" | default "Experience") "education" (i18n "education" | default "Education") "awards" "Awards" }}
+{{ $icons := dict "experience" "briefcase" "education" "academic-cap" "awards" "trophy" }}
+
+<div class="resume-cv px-4">
+  {{ range $sections }}
+    {{ $key := . }}
+    {{ $items := index $profile $key }}
+    {{ if $items }}
+    <div id="{{ $key }}" class="cv-section max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-8 items-start">
+      <div class="md:col-span-4 cv-label">
+        <div class="flex items-center gap-4">
+          <div class="flex-shrink-0 w-12 h-12 bg-primary-100 dark:bg-primary-900/50 rounded-full flex items-center justify-center">
+            {{ partial "functions/get_icon" (dict "name" (index $icons $key) "attributes" "class='w-6 h-6 text-primary-600 dark:text-primary-400'") }}
+          </div>
+          <h2 class="text-xl sm:text-2xl lg:text-3xl font-bold text-gray-900 dark:text-white tracking-tight">{{ index $titles $key }}</h2>
+        </div>
+      </div>
+
+      <div class="md:col-span-8">
+        {{/* ---------- Experience ---------- */}}
+        {{ if eq $key "experience" }}
+          {{ range $items }}
+          <div class="cv-entry">
+            <div class="cv-head">
+              <h3 class="cv-title">{{ .role }}</h3>
+              <span class="cv-date">
+                {{- with .start }}{{ (time .) | time.Format $fmt }}{{ end }} – {{ with .end }}{{ (time .) | time.Format $fmt }}{{ else }}{{ i18n "present" | default "Present" }}{{ end -}}
+              </span>
+            </div>
+            <div class="cv-org">{{ .org }}</div>
+            {{ with .summary }}<div class="cv-text">{{ . | $page.RenderString }}</div>{{ end }}
+            {{ partial "hbx/blocks/resume-cv/button.html" .button }}
+          </div>
+          {{ end }}
+
+        {{/* ---------- Education (consecutive degrees at the same school are grouped) ---------- */}}
+        {{ else if eq $key "education" }}
+          {{ $groups := slice }}
+          {{ range $items }}
+            {{ $last := cond (gt (len $groups) 0) (index $groups (sub (len $groups) 1)) dict }}
+            {{ if and $last (eq $last.institution .institution) }}
+              {{ $merged := merge $last (dict "degrees" ($last.degrees | append .)) }}
+              {{ $groups = first (sub (len $groups) 1) $groups | append $merged }}
+            {{ else }}
+              {{ $groups = $groups | append (dict "institution" .institution "start" .start "end" .end "degrees" (slice .)) }}
+            {{ end }}
+          {{ end }}
+          {{ range $groups }}
+          <div class="cv-entry">
+            <div class="cv-head">
+              <h3 class="cv-title">{{ .institution }}</h3>
+              <span class="cv-date">{{ with .start }}{{ (time .).Year }}{{ end }} – {{ with .end }}{{ (time .).Year }}{{ end }}</span>
+            </div>
+            {{ range .degrees }}
+            <div class="cv-degree">
+              <div class="cv-org">{{ .degree }}</div>
+              {{ with .summary }}<div class="cv-text">{{ . | $page.RenderString }}</div>{{ end }}
+              {{ partial "hbx/blocks/resume-cv/button.html" .button }}
+            </div>
+            {{ end }}
+          </div>
+          {{ end }}
+
+        {{/* ---------- Awards ---------- */}}
+        {{ else if eq $key "awards" }}
+          {{ range sort $items "date" "desc" }}
+          <div class="cv-entry">
+            <div class="cv-head">
+              <h3 class="cv-title">{{ .title | markdownify }}</h3>
+              <span class="cv-date">{{ with .date }}{{ (time .) | time.Format $fmt }}{{ end }}</span>
+            </div>
+            <div class="cv-org">{{ .awarder }}</div>
+            {{ with .summary }}<div class="cv-text">{{ . | markdownify }}</div>{{ end }}
+            {{ with .certificate_url }}
+              {{ partial "hbx/blocks/resume-cv/button.html" (dict "url" . "text" "Certificate" "icon" "hero/document-text") }}
+            {{ end }}
+          </div>
+          {{ end }}
+        {{ end }}
+      </div>
+    </div>
+    {{ end }}
+  {{ end }}
+</div>
+
+<style>
+  .resume-cv .cv-section { padding-block: 2.5rem; }
+  .resume-cv .cv-section + .cv-section { border-top: 1px solid rgb(0 0 0 / .08); }
+  .dark .resume-cv .cv-section + .cv-section { border-top-color: rgb(255 255 255 / .08); }
+  .resume-cv #experience, .resume-cv #education, .resume-cv #awards { scroll-margin-top: 4.5rem; }
+  .resume-cv .cv-label { padding-top: .25rem; }
+  @media (min-width: 768px) {
+    /* Title sits at the right edge of the left column, next to the entries */
+    .resume-cv .cv-label > div { justify-content: flex-end; }
+    .resume-cv .cv-label { position: sticky; top: 5rem; }
+  }
+  .resume-cv .cv-entry { padding-bottom: 1.75rem; }
+  .resume-cv .cv-entry:last-child { padding-bottom: 0; }
+  .resume-cv .cv-entry + .cv-entry { padding-top: 1.75rem; border-top: 1px dashed rgb(0 0 0 / .1); }
+  .dark .resume-cv .cv-entry + .cv-entry { border-top-color: rgb(255 255 255 / .1); }
+  .resume-cv .cv-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; column-gap: 1rem; }
+  @media (max-width: 639px) {
+    /* On phones the date always goes on its own line, so long titles don't make it jump around */
+    .resume-cv .cv-head { flex-direction: column; }
+  }
+  .resume-cv .cv-title { font-size: 1.125rem; font-weight: 600; color: var(--color-gray-900, #111827); }
+  .dark .resume-cv .cv-title { color: #fff; }
+  .resume-cv .cv-date { font-size: .875rem; color: var(--color-gray-500, #6b7280); white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .dark .resume-cv .cv-date { color: var(--color-gray-400, #9ca3af); }
+  .resume-cv .cv-org { font-weight: 500; color: var(--color-primary-700); margin-top: .125rem; }
+  .dark .resume-cv .cv-org { color: var(--color-primary-300); }
+  .resume-cv .cv-degree + .cv-degree { margin-top: 1rem; }
+  .resume-cv .cv-text { margin-top: .5rem; color: var(--color-gray-700, #374151); line-height: 1.65; }
+  .dark .resume-cv .cv-text { color: var(--color-gray-300, #d1d5db); }
+  .resume-cv .cv-text a, .resume-cv .cv-title a { text-decoration: underline; text-underline-offset: 3px; }
+  .resume-cv .cv-text p { margin: 0; }
+  .resume-cv .cv-btn { display: inline-flex; align-items: center; gap: .375rem; margin-top: .75rem; font-size: .875rem; font-weight: 500;
+    padding: .25rem .75rem; border-radius: 9999px; border: 1px solid var(--color-primary-200); color: var(--color-primary-700); }
+  .resume-cv .cv-btn:hover { background: var(--color-primary-50); }
+  .dark .resume-cv .cv-btn { border-color: var(--color-primary-700); color: var(--color-primary-200); }
+  .dark .resume-cv .cv-btn:hover { background: rgb(255 255 255 / .06); }
+</style>
