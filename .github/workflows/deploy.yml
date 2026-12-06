@@ -82,6 +82,17 @@ jobs:
         restore-keys: |
           ${{ runner.os }}-hugo-resources-
 
+      # Compile the resume from LaTeX source so "Download Resume" is always current
+    - name: Setup Tectonic
+      uses: wtfjoke/setup-tectonic@v3
+      with:
+        github-token: ${{ secrets.GITHUB_TOKEN }}
+
+    - name: Compile resume
+      run: |
+        tectonic -X compile resume/resume.tex --outdir resume/
+        cp resume/resume.pdf static/uploads/resume.pdf
+
     - name: Setup Pages
       id: pages
       uses: actions/configure-pages@v5
