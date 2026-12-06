@@ -14,20 +14,24 @@
 {{ $items = sort $items "date" }}
 
 {{ if $items }}
-<div class="not-prose grid grid-cols-3 md:grid-cols-6 gap-2 my-4 items-start overflow-visible">
+<div class="not-prose grid grid-cols-3 md:grid-cols-6 gap-2 my-4 items-start overflow-visible" data-gallery>
   {{ range $items }}
     {{ $img := .img }}
     {{ $oriented := $img | images.Filter images.AutoOrient }}
-    {{ $thumb   := $oriented.Fill "280x280 Center" }}
-    {{ $preview := $oriented.Fit  "700x700" }}
+    {{/* Thumbnails are shown ~180px wide; 400px keeps them sharp on retina screens */}}
+    {{ $thumb   := $oriented.Fill "400x400 Center webp q80" }}
+    {{ $preview := $oriented.Fit  "900x900 webp q82" }}
+    {{/* Lightbox / full view: capped size instead of the multi-MB original */}}
+    {{ $full    := $oriented.Fit  "2400x2400 webp q85" }}
     {{ $caption := index $manualCaptions $img.Name }}
     {{ if not $caption }}
       {{ $caption = replaceRE `\.[^.]+$` "" $img.Name | strings.TrimSpace }}
     {{ end }}
     <div class="group relative flex flex-col items-center hover:z-50">
-      <a href="{{ $oriented.RelPermalink }}" target="_blank" rel="noopener" class="relative w-full block">
-        <img src="{{ $thumb.RelPermalink }}" alt="{{ $caption }}" width="{{ $thumb.Width }}" height="{{ $thumb.Height }}" class="w-full" loading="lazy" />
-        {{/* Hover preview — inset-0 relative to the thumbnail wrapper only */}}
+      <a href="{{ $full.RelPermalink }}" target="_blank" rel="noopener" class="relative w-full block"
+         data-full="{{ $full.RelPermalink }}" data-caption="{{ $caption }}">
+        <img src="{{ $thumb.RelPermalink }}" alt="{{ $caption }}" width="{{ $thumb.Width }}" height="{{ $thumb.Height }}" class="w-full" loading="lazy" decoding="async" />
+        {{/* Hover preview (desktop only; Tailwind's group-hover needs a hover-capable pointer) */}}
         <div class="pointer-events-none absolute inset-0 z-50 flex items-center justify-center
                     invisible opacity-0
                     group-hover:visible group-hover:opacity-100
@@ -44,4 +48,72 @@
     </div>
   {{ end }}
 </div>
+
+{{/* Lightbox: click a photo to view it large; arrows / swipe to browse, Esc or tap outside to close */}}
+<dialog id="photo-lightbox" class="not-prose" aria-label="Photo viewer">
+  <button type="button" class="lb-close" aria-label="Close">&times;</button>
+  <button type="button" class="lb-prev" aria-label="Previous photo">&#8249;</button>
+  <figure>
+    <img alt="" />
+    <figcaption></figcaption>
+  </figure>
+  <button type="button" class="lb-next" aria-label="Next photo">&#8250;</button>
+</dialog>
+<style>
+  #photo-lightbox { max-width: 100vw; max-height: 100vh; width: 100vw; height: 100vh; margin: 0; padding: 0; border: 0; background: rgba(0,0,0,.92); color: #e5e5e5; }
+  #photo-lightbox[open] { display: flex; align-items: center; justify-content: center; }
+  #photo-lightbox::backdrop { background: transparent; }
+  #photo-lightbox figure { margin: 0; display: flex; flex-direction: column; align-items: center; gap: .75rem; max-width: calc(100vw - 7rem); }
+  #photo-lightbox img { max-width: 100%; max-height: calc(100vh - 6rem); object-fit: contain; user-select: none; }
+  #photo-lightbox figcaption { font-size: .875rem; text-align: center; }
+  #photo-lightbox button { background: none; border: 0; color: inherit; cursor: pointer; font-size: 2.5rem; line-height: 1; padding: .5rem 1rem; opacity: .75; }
+  #photo-lightbox button:hover, #photo-lightbox button:focus-visible { opacity: 1; }
+  #photo-lightbox .lb-close { position: absolute; top: .5rem; right: .5rem; }
+  @media (max-width: 640px) {
+    #photo-lightbox figure { max-width: 100vw; }
+    #photo-lightbox .lb-prev, #photo-lightbox .lb-next { position: absolute; bottom: 1rem; }
+    #photo-lightbox .lb-prev { left: 1rem; }
+    #photo-lightbox .lb-next { right: 1rem; }
+  }
+</style>
+<script>
+(() => {
+  const box = document.getElementById('photo-lightbox');
+  const links = [...document.querySelectorAll('[data-gallery] a[data-full]')];
+  if (!box || !box.showModal || !links.length) return;
+  const img = box.querySelector('img');
+  const cap = box.querySelector('figcaption');
+  let i = 0;
+  const show = (n) => {
+    i = (n + links.length) % links.length;
+    img.src = links[i].dataset.full;
+    img.alt = cap.textContent = links[i].dataset.caption;
+    // Warm the cache for the next photo
+    new Image().src = links[(i + 1) % links.length].dataset.full;
+  };
+  links.forEach((a, n) => a.addEventListener('click', (e) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey) return; // keep "open in new tab"
+    e.preventDefault();
+    show(n);
+    box.showModal();
+  }));
+  box.querySelector('.lb-prev').onclick = () => show(i - 1);
+  box.querySelector('.lb-next').onclick = () => show(i + 1);
+  box.querySelector('.lb-close').onclick = () => box.close();
+  box.addEventListener('click', (e) => { if (e.target === box) box.close(); });
+  box.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowLeft') show(i - 1);
+    if (e.key === 'ArrowRight') show(i + 1);
+  });
+  let x0 = null;
+  box.addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; }, { passive: true });
+  box.addEventListener('touchend', (e) => {
+    if (x0 === null) return;
+    const dx = e.changedTouches[0].clientX - x0;
+    if (Math.abs(dx) > 40) show(dx < 0 ? i + 1 : i - 1);
+    x0 = null;
+  });
+  box.addEventListener('close', () => { img.removeAttribute('src'); });
+})();
+</script>
 {{ end }}
